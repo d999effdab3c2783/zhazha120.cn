@@ -10,6 +10,11 @@ export default defineNuxtConfig({
 		}
 	},
 	app: {
+		head: {
+			htmlAttrs: {
+				lang: 'zh-CN'
+			}
+		},
 		pageTransition: {
 			appear: true,
 			mode: 'out-in',
