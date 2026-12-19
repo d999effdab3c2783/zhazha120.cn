@@ -1,9 +1,14 @@
 <script setup lang="ts">
 	import { isNuxtError } from '#app'
+	import { definePageMeta } from '#app/composables/pages'
 
 	defineProps<{
 		readonly error: unknown
 	}>()
+
+	definePageMeta({
+		title: '404'
+	})
 </script>
 
 <template>
