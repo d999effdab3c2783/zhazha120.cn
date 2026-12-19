@@ -4,15 +4,17 @@
 
 	import { isNuxtError } from '#app'
 
-	const props = defineProps<{
-		readonly error: unknown
-
-		readonly clearError: (
-			options: Partial<{
-				readonly redirect: string
-			}>
-		) => void
-	}>()
+	const props = defineProps<
+		{
+			readonly error: unknown
+		} & Partial<{
+			readonly clearError: (
+				options: Partial<{
+					readonly redirect: string
+				}>
+			) => void
+		}>
+	>()
 
 	defineOptions({
 		inheritAttrs: false
@@ -45,11 +47,13 @@
 	})
 
 	const handleClear = () => {
-		props.clearError({
-			redirect: '/'
-		})
+		if (isNotNil(props.clearError)) {
+			props.clearError({
+				redirect: '/'
+			})
 
-		cleared.value = true
+			cleared.value = true
+		}
 	}
 </script>
 
@@ -97,13 +101,14 @@
 					/>
 				</n-card>
 
-				<n-button
-					class="mt-10"
-					:disabled="cleared"
-					@click="handleClear"
-				>
-					我知道了
-				</n-button>
+				<template v-if="isNotNil(props.clearError)">
+					<n-button
+						class="mt-10"
+						:disabled="cleared"
+						@click="handleClear"
+						>我知道了</n-button
+					>
+				</template>
 			</n-flex>
 		</n-element>
 	</nuxt-layout>
