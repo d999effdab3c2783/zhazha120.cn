@@ -122,7 +122,7 @@
 								v-if="isNotNil(date)"
 								#footer
 							>
-								<n-text> {{ date.year ?? '?' }}/{{ date.month ?? '?' }}/{{ date.day ?? '?' }} </n-text>
+								<n-text>{{ date.year ?? '?' }}/{{ date.month ?? '?' }}/{{ date.day ?? '?' }}</n-text>
 							</template>
 						</n-timeline-item>
 					</template>

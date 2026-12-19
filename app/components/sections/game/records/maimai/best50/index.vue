@@ -71,7 +71,7 @@
 			</template>
 
 			<template #header-extra>
-				<n-text class="text-[1.2em]"> {{ response.rating }} rating </n-text>
+				<n-text class="text-[1.2em]">{{ response.rating }} rating</n-text>
 			</template>
 		</n-card>
 

@@ -10,7 +10,7 @@
 		:size="0"
 		vertical
 	>
-		<n-text> &copy; {{ footerStore.copyright.startYear }} - {{ footerStore.copyright.endYear }} </n-text>
+		<n-text>&copy; {{ footerStore.copyright.startYear }} - {{ footerStore.copyright.endYear }}</n-text>
 
 		<n-text
 			class="text-[.8em]"
