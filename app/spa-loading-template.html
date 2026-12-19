@@ -13,6 +13,20 @@
 </div>
 
 <style>
+	:root {
+		--sk-cube-backgroud-color: white;
+		--sk-cube-color: black;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:root {
+			--sk-cube-backgroud-color: black;
+			--sk-cube-color: white;
+		}
+	}
+</style>
+
+<style>
 	:root,
 	body {
 		margin: 0;
@@ -24,7 +38,7 @@
 		width: 100vw;
 		height: 100vh;
 
-		background-color: black;
+		background-color: var(--sk-cube-backgroud-color);
 
 		position: fixed;
 		top: 50%;
@@ -46,7 +60,7 @@
 	.sk-cube-grid .sk-cube {
 		width: 33%;
 		height: 33%;
-		background-color: white;
+		background-color: var(--sk-cube-color);
 		float: left;
 		-webkit-animation: sk-cubeGridScaleDelay 1.3s infinite ease-in-out;
 		animation: sk-cubeGridScaleDelay 1.3s infinite ease-in-out;
