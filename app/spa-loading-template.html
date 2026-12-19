@@ -1,28 +1,46 @@
-<div class="sk-cube-grid">
-	<div class="sk-cube sk-cube1"></div>
-	<div class="sk-cube sk-cube2"></div>
-	<div class="sk-cube sk-cube3"></div>
-	<div class="sk-cube sk-cube4"></div>
-	<div class="sk-cube sk-cube5"></div>
-	<div class="sk-cube sk-cube6"></div>
-	<div class="sk-cube sk-cube7"></div>
-	<div class="sk-cube sk-cube8"></div>
-	<div class="sk-cube sk-cube9"></div>
+<div class="sk-cube-container">
+	<div class="sk-cube-grid">
+		<div class="sk-cube sk-cube1"></div>
+		<div class="sk-cube sk-cube2"></div>
+		<div class="sk-cube sk-cube3"></div>
+		<div class="sk-cube sk-cube4"></div>
+		<div class="sk-cube sk-cube5"></div>
+		<div class="sk-cube sk-cube6"></div>
+		<div class="sk-cube sk-cube7"></div>
+		<div class="sk-cube sk-cube8"></div>
+		<div class="sk-cube sk-cube9"></div>
+	</div>
 </div>
 
 <style>
+	:root,
 	body {
-		background-color: black;
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
 	}
 
-	.sk-cube-grid {
-		width: 40px;
-		height: 40px;
+	.sk-cube-container {
+		width: 100vw;
+		height: 100vh;
+
+		background-color: black;
 
 		position: fixed;
 		top: 50%;
 		left: 50%;
 		transform: translate(-50%, -50%);
+
+		display: flex;
+		justify-content: center;
+		align-items: center;
+
+		z-index: 120;
+	}
+
+	.sk-cube-grid {
+		width: 40px;
+		height: 40px;
 	}
 
 	.sk-cube-grid .sk-cube {
