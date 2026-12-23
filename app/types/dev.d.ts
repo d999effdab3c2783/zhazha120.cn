@@ -1,3 +1,6 @@
+import type { ValueOf } from 'es-toolkit/types'
+import type { groups, levels } from '~/stores/dev/stacks'
+
 export type DevCodeTime = {
 	readonly domain: string
 	readonly href: string
@@ -24,12 +27,13 @@ export type DevCodeTime = {
 
 export type DevStackItem = {
 	readonly name: string
+	readonly level: ValueOf<typeof levels>
 	readonly icon: string
 	readonly href: string
 }
 
 export type DevStack = {
-	readonly name: string
+	readonly group: ValueOf<typeof groups>
 	readonly items: DevStackItem[]
 } & Partial<{
 	readonly sort: number

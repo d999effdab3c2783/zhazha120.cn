@@ -135,5 +135,19 @@ export default [
 		repo: 'Services',
 		tags: ['maintained', 'idle'],
 		type: 'github'
+	},
+	{
+		name: 'Z_BOT',
+		owner: 'd999effdab3c2783',
+		repo: 'Z_BOT',
+		tags: ['maintained', 'idle'],
+		type: 'github'
+	},
+	{
+		name: '基于 Wallpaper Engine 的自定义桌面',
+		owner: 'd999effdab3c2783',
+		repo: 'we_desktop',
+		tags: ['completed'],
+		type: 'github'
 	}
 ] as const satisfies DevProject[]

@@ -14,7 +14,7 @@ export const useUtilityStore = defineStore('utility', () => {
 					? import.meta.glob<Utility>(['~/stores/utilities/*/meta.*'], {
 							import: 'default'
 						})
-					: import.meta.glob<Utility>(['~/stores/utilities/*/meta.*', '!~/stores/utilities/dev.*/meta*'], {
+					: import.meta.glob<Utility>(['~/stores/utilities/*/meta.*', '!~/stores/utilities/dev.*/meta.*'], {
 							import: 'default'
 						})
 			).map(async importer => {

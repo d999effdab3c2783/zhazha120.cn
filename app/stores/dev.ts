@@ -26,7 +26,7 @@ export const useDevStore = defineStore('dev', () => {
 		})
 	})
 
-	const stacksGlob = import.meta.glob<DevStack>('~/stores/dev/stacks/*', {
+	const stacksGlob = import.meta.glob<DevStack>(['~/stores/dev/stacks/*', '!~/stores/dev/stacks/index.*'], {
 		import: 'default'
 	})
 
