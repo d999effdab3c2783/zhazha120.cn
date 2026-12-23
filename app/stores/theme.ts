@@ -10,53 +10,61 @@ import { darkOverrides, defaultActualTheme, defaultTheme, lightOverrides, shared
 
 const osTheme = useOsTheme()
 
-export const useThemeStore = defineStore('theme', () => {
-	const mode = shallowRef<ThemeMode>(defaultTheme)
+export const useThemeStore = defineStore(
+	'theme',
+	() => {
+		const mode = shallowRef<ThemeMode>(defaultTheme)
 
-	const actualMode = computed<ActualThemeMode>(() => {
-		if (mode.value === 'system') {
-			if (isNotNil(osTheme.value)) {
-				return osTheme.value
+		const actualMode = computed<ActualThemeMode>(() => {
+			if (mode.value === 'system') {
+				if (isNotNil(osTheme.value)) {
+					return osTheme.value
+				}
+
+				return defaultActualTheme
 			}
 
-			return defaultActualTheme
+			return mode.value
+		})
+
+		const preset = computed<GlobalTheme | null>(() => {
+			switch (actualMode.value) {
+				case 'light':
+					return lightTheme
+				case 'dark':
+					return darkTheme
+			}
+
+			return null
+		})
+
+		const overrides = computed<GlobalThemeOverrides>(() => {
+			switch (actualMode.value) {
+				case 'light':
+					return {
+						...sharedOverrides,
+						...lightOverrides
+					}
+				case 'dark':
+					return {
+						...sharedOverrides,
+						...darkOverrides
+					}
+			}
+
+			return sharedOverrides
+		})
+
+		return {
+			actualMode,
+			mode,
+			overrides,
+			preset
 		}
-
-		return mode.value
-	})
-
-	const preset = computed<GlobalTheme | null>(() => {
-		switch (actualMode.value) {
-			case 'light':
-				return lightTheme
-			case 'dark':
-				return darkTheme
+	},
+	{
+		persist: {
+			pick: ['mode']
 		}
-
-		return null
-	})
-
-	const overrides = computed<GlobalThemeOverrides>(() => {
-		switch (actualMode.value) {
-			case 'light':
-				return {
-					...sharedOverrides,
-					...lightOverrides
-				}
-			case 'dark':
-				return {
-					...sharedOverrides,
-					...darkOverrides
-				}
-		}
-
-		return sharedOverrides
-	})
-
-	return {
-		actualMode,
-		mode,
-		overrides,
-		preset
 	}
-})
+)
