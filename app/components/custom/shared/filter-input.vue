@@ -5,6 +5,7 @@
 	import { computed, shallowRef, toRefs, toValue } from 'vue'
 
 	import tutorial from '~/utils/filter/assets/tutorial.bin?url'
+	import { generateKey } from '~/utils/identity'
 
 	const props = defineProps<{
 		readonly filter: ReturnType<typeof useArrayFilter>
@@ -56,7 +57,7 @@
 
 			<template
 				v-for="key in keys"
-				:key="key"
+				:key="generateKey(key)"
 			>
 				<n-button
 					secondary

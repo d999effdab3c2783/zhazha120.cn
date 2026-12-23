@@ -6,6 +6,7 @@
 	import { useResponsive } from '~/composables/responsive'
 	import { useFooterStore } from '~/stores/footer'
 	import { useUtilityStore } from '~/stores/utility'
+	import { generateKey } from '~/utils/identity'
 
 	const name = '小工具'
 
@@ -64,8 +65,8 @@
 			:vertical="isMobile"
 		>
 			<template
-				v-for="({ icon, name: utilityName, render }, index) in utilityStore.registry"
-				:key="index"
+				v-for="{ icon, name: utilityName, render } in utilityStore.registry"
+				:key="generateKey(utilityName)"
 			>
 				<custom-modal
 					preset="card"

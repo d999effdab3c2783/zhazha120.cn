@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 	import { useResponsive } from '~/composables/responsive'
 	import { useFriendsStore } from '~/stores/friends'
+	import { generateKey } from '~/utils/identity'
 
 	const friendsStore = useFriendsStore()
 
@@ -15,8 +16,8 @@
 		:cols="isMobile ? 1 : 2"
 	>
 		<template
-			v-for="(item, index) in friendsStore.websites"
-			:key="index"
+			v-for="item in friendsStore.websites"
+			:key="generateKey(item)"
 		>
 			<n-grid-item>
 				<sections-friends-websites-item :item="item" />

@@ -3,6 +3,8 @@
 
 	import { isNil, isPlainObject, pick } from 'es-toolkit'
 
+	import { generateKey } from '~/utils/identity'
+
 	defineProps<{
 		readonly items: RenderableText[]
 	}>()
@@ -18,8 +20,8 @@
 		vertical
 	>
 		<template
-			v-for="(item, index) in items"
-			:key="index"
+			v-for="item in items"
+			:key="generateKey(item)"
 		>
 			<template v-if="isNil(item)">
 				<n-text class="select-none">&nbsp;</n-text>

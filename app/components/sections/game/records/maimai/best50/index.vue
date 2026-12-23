@@ -8,6 +8,7 @@
 	import { $fetch } from '#build/fetch'
 	import { useResponsive } from '~/composables/responsive'
 	import { additionalRatingMappings } from '~/stores/owner/game/records/maimai'
+	import { generateKey } from '~/utils/identity'
 
 	const { isMobile } = useResponsive()
 
@@ -83,7 +84,7 @@
 		>
 			<template
 				v-for="(chart, index) in response.charts.sd"
-				:key="index"
+				:key="generateKey(chart)"
 			>
 				<n-grid-item>
 					<sections-game-records-maimai-best50-chart
@@ -102,7 +103,7 @@
 		>
 			<template
 				v-for="(chart, index) in response.charts.dx"
-				:key="index"
+				:key="generateKey(chart)"
 			>
 				<n-grid-item>
 					<sections-game-records-maimai-best50-chart

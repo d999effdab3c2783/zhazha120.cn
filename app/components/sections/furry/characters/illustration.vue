@@ -1,6 +1,8 @@
 <script setup lang="ts">
 	import type { FurryCharacter } from '~/types/furry'
 
+	import { generateKey } from '~/utils/identity'
+
 	defineProps<{
 		readonly item: FurryCharacter
 	}>()
@@ -25,8 +27,8 @@
 			dot-type="line"
 		>
 			<template
-				v-for="(illustrationItem, index) in item.illustrations"
-				:key="index"
+				v-for="illustrationItem in item.illustrations"
+				:key="generateKey(illustrationItem)"
 			>
 				<n-image
 					class="[&>img]:w-full"

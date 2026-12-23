@@ -10,6 +10,7 @@
 
 <script setup lang="ts">
 	import { useThemeStore } from '~/stores/theme'
+	import { generateKey } from '~/utils/identity'
 
 	const themeStore = useThemeStore()
 
@@ -43,8 +44,8 @@
 <template>
 	<n-button-group size="small">
 		<template
-			v-for="({ icon, name, value }, index) in themes"
-			:key="index"
+			v-for="{ icon, name, value } in themes"
+			:key="generateKey(value)"
 		>
 			<n-button
 				secondary

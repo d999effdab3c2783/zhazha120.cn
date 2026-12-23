@@ -3,6 +3,7 @@
 
 	import { useResponsive } from '~/composables/responsive'
 	import { useGameStore } from '~/stores/game'
+	import { generateKey } from '~/utils/identity'
 
 	const gameStore = useGameStore()
 
@@ -20,9 +21,8 @@
 			:vertical="isMobile"
 		>
 			<template
-				v-for="({ icon, name, href }, index) in gameStore.records.geometryDash
-					.portals as GameGeometryDashRecordPortal[]"
-				:key="index"
+				v-for="{ icon, name, href } in gameStore.records.geometryDash.portals as GameGeometryDashRecordPortal[]"
+				:key="generateKey(href)"
 			>
 				<custom-redirect :href="href">
 					<template #default="{ aProps, redirect }">

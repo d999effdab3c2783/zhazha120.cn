@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 	import { useResponsive } from '~/composables/responsive'
 	import { useGameStore } from '~/stores/game'
+	import { generateKey } from '~/utils/identity'
 
 	const gameStore = useGameStore()
 
@@ -40,8 +41,8 @@
 				size="small"
 			>
 				<template
-					v-for="({ icon, href }, index) in gameStore.records.portals"
-					:key="index"
+					v-for="{ icon, href } in gameStore.records.portals"
+					:key="generateKey(href)"
 				>
 					<custom-redirect
 						#="{ aProps, redirect }"

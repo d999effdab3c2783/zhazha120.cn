@@ -5,6 +5,7 @@
 
 	import { useResponsive } from '~/composables/responsive'
 	import { useOwnerStore } from '~/stores/owner'
+	import { generateKey } from '~/utils/identity'
 
 	const ownerStore = useOwnerStore()
 
@@ -22,8 +23,8 @@
 			:vertical="isMobile"
 		>
 			<template
-				v-for="({ type, icon, name, href, comment }, index) in ownerStore.portals as OwnerPortal[]"
-				:key="index"
+				v-for="{ type, icon, name, href, comment } in ownerStore.portals as OwnerPortal[]"
+				:key="generateKey(href)"
 			>
 				<custom-redirect :href="href">
 					<template #default="{ aProps, redirect }">

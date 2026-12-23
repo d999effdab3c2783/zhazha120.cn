@@ -4,6 +4,7 @@
 	import { computed } from 'vue'
 
 	import { useResponsive } from '~/composables/responsive'
+	import { generateKey } from '~/utils/identity'
 
 	const props = defineProps<{
 		readonly item: FriendEntry
@@ -38,8 +39,8 @@
 				:vertical="isMobile"
 			>
 				<template
-					v-for="({ icon, name, href }, index) in portals"
-					:key="index"
+					v-for="{ icon, name, href } in portals"
+					:key="generateKey(href)"
 				>
 					<custom-redirect :href="href">
 						<template #default="{ aProps, redirect }">

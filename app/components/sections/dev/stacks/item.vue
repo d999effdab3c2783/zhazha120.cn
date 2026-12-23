@@ -6,6 +6,7 @@
 
 	import { useArrayFilter } from '~/composables/filter'
 	import { useResponsive } from '~/composables/responsive'
+	import { generateKey } from '~/utils/identity'
 
 	const props = defineProps<{
 		readonly item: DevStack
@@ -55,7 +56,7 @@
 			>
 				<template
 					v-for="{ icon, name, href } in items"
-					:key="name"
+					:key="generateKey(name)"
 				>
 					<n-element
 						class="n-button__patch"

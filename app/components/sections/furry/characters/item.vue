@@ -6,6 +6,7 @@
 	import { computed } from 'vue'
 
 	import { useResponsive } from '~/composables/responsive'
+	import { generateKey } from '~/utils/identity'
 
 	defineProps<{
 		readonly item: FurryCharacterEntry
@@ -32,7 +33,7 @@
 			vertical
 		>
 			<n-split
-				:key="Number(isMobile)"
+				:key="generateKey(isMobile)"
 				:default-size="0.2"
 				:direction="isMobile ? 'vertical' : undefined"
 			>

@@ -4,6 +4,7 @@
 	import { defaultTo } from 'es-toolkit/compat'
 
 	import { useResponsive } from '~/composables/responsive'
+	import { generateKey } from '~/utils/identity'
 
 	defineProps<{
 		readonly items: FurryAssign[]
@@ -25,7 +26,7 @@
 		>
 			<template
 				v-for="({ name, role, links }, index) in items"
-				:key="index"
+				:key="generateKey(name)"
 			>
 				<n-flex
 					align="center"
@@ -41,8 +42,8 @@
 						vertical
 					>
 						<template
-							v-for="({ icon, name: linkName, href }, linkIndex) in links"
-							:key="linkIndex"
+							v-for="{ icon, name: linkName, href } in links"
+							:key="generateKey(href)"
 						>
 							<custom-redirect
 								#="{ aProps, redirect }"

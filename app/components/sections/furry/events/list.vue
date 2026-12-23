@@ -25,6 +25,7 @@
 
 	import { useArrayFilter } from '~/composables/filter'
 	import { useResponsive } from '~/composables/responsive'
+	import { generateKey } from '~/utils/identity'
 
 	const props = defineProps<{
 		readonly items: FurryEventEntry[]
@@ -121,12 +122,12 @@
 						vertical
 					>
 						<template
-							v-for="({ name }, index) in filterEvents({
+							v-for="{ name } in filterEvents({
 								year,
 								month,
 								date
 							})"
-							:key="index"
+							:key="generateKey(name)"
 						>
 							<n-text type="primary">{{ name }}</n-text>
 						</template>
@@ -141,7 +142,7 @@
 		>
 			<template
 				v-for="(groupedItems, year) in filteredGroupedItems"
-				:key="year"
+				:key="generateKey(year)"
 			>
 				<n-flex
 					size="small"
@@ -156,7 +157,7 @@
 					>
 						<template
 							v-for="groupedItem in groupedItems"
-							:key="[groupedItem.slug, groupedItem.year].join(' - ')"
+							:key="generateKey(groupedItem)"
 						>
 							<n-element :style="{ '--v-fade-leave-duration': 0 }">
 								<sections-furry-events-item :item="groupedItem">

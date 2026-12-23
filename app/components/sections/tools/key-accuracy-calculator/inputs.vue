@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 	import { useResponsive } from '~/composables/responsive'
 	import { useKeyAccuracyCalculatorToolStore } from '~/stores/tools'
+	import { generateKey } from '~/utils/identity'
 
 	const keyAccuracyCalculatorToolStore = useKeyAccuracyCalculatorToolStore()
 
@@ -30,7 +31,7 @@
 				>
 					<template
 						v-for="(item, index) in keyAccuracyCalculatorToolStore.data.maps"
-						:key="index"
+						:key="generateKey(item)"
 					>
 						<n-flex
 							:size="0"

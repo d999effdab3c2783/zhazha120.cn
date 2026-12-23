@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 	import { useResponsive } from '~/composables/responsive'
 	import { useGameStore } from '~/stores/game'
+	import { generateKey } from '~/utils/identity'
 
 	const gameStore = useGameStore()
 
@@ -31,8 +32,8 @@
 		>
 			<n-timeline :horizontal="!isMobile">
 				<template
-					v-for="({ name, completed_at, video_url }, index) in gameStore.records.malody.danTimelines"
-					:key="index"
+					v-for="{ name, completed_at, video_url } in gameStore.records.malody.danTimelines"
+					:key="generateKey(name)"
 				>
 					<n-timeline-item
 						:time="completed_at.toLocaleDateString()"

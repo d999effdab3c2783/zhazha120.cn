@@ -3,6 +3,7 @@
 
 	import { useResponsive } from '~/composables/responsive'
 	import { useDevStore } from '~/stores/dev'
+	import { generateKey } from '~/utils/identity'
 
 	const devStore = useDevStore()
 
@@ -17,8 +18,8 @@
 		:vertical="isMobile"
 	>
 		<template
-			v-for="(item, index) in sortBy(devStore.stacks, ['sort'])"
-			:key="index"
+			v-for="item in sortBy(devStore.stacks, ['sort'])"
+			:key="generateKey(item)"
 		>
 			<sections-dev-stacks-item :item="item" />
 		</template>

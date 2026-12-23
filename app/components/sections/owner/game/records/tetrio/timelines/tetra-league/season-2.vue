@@ -3,6 +3,7 @@
 
 	import { useResponsive } from '~/composables/responsive'
 	import { useGameStore } from '~/stores/game'
+	import { generateKey } from '~/utils/identity'
 
 	const gameStore = useGameStore()
 
@@ -33,8 +34,8 @@
 		>
 			<n-timeline :horizontal="!isMobile">
 				<template
-					v-for="({ rank, archived_at }, index) in gameStore.records.tetrio.tetraLeagueSeason2Timelines"
-					:key="index"
+					v-for="{ rank, archived_at } in gameStore.records.tetrio.tetraLeagueSeason2Timelines"
+					:key="generateKey(rank)"
 				>
 					<n-timeline-item
 						:time="archived_at.toLocaleDateString()"

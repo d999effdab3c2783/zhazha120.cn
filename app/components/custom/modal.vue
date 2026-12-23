@@ -5,6 +5,7 @@
 	import { computed, shallowRef } from 'vue'
 
 	import { useResponsive } from '~/composables/responsive'
+	import { generateKey } from '~/utils/identity'
 
 	const props = defineProps<
 		/* @vue-ignore */ Omit<ModalProps, 'show'> &
@@ -64,7 +65,7 @@
 	>
 		<template
 			v-for="(_, name) in $slots"
-			:key="name"
+			:key="generateKey(name)"
 			#[name]="data"
 		>
 			<slot

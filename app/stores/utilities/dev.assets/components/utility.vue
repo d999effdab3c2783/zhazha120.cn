@@ -9,6 +9,7 @@
 
 	import { useResponsive } from '~/composables/responsive'
 	import { useAssetsStore } from '~/stores/assets'
+	import { generateKey } from '~/utils/identity'
 
 	const assetsStore = useAssetsStore()
 
@@ -66,7 +67,7 @@
 
 		<template
 			v-for="({ url, path, preview }, index) in assetsStore.registry"
-			:key="index"
+			:key="generateKey(path)"
 		>
 			<n-checkbox v-model:checked="checks[index]">
 				<n-flex

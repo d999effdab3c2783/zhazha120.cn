@@ -7,6 +7,7 @@
 	import { useResponsive } from '~/composables/responsive'
 	import { useApiStore } from '~/stores/api'
 	import { useImageWatermarkToolStore } from '~/stores/tools'
+	import { generateKey } from '~/utils/identity'
 
 	defineOptions({
 		name: 'SectionsToolsImageWatermarkClipboardImporter'
@@ -152,8 +153,8 @@
 				:vertical="isMobile"
 			>
 				<template
-					v-for="(item, index) in files"
-					:key="index"
+					v-for="item in files"
+					:key="generateKey(item)"
 				>
 					<n-flex
 						size="small"

@@ -3,6 +3,8 @@
 
 	import { isNotNil } from 'es-toolkit'
 
+	import { generateKey } from '~/utils/identity'
+
 	defineProps<{
 		readonly items: OwnerBirthdayRecordRenderable[]
 	}>()
@@ -10,8 +12,8 @@
 
 <template>
 	<template
-		v-for="({ title, items: itemItems }, index) in items"
-		:key="index"
+		v-for="{ title, items: itemItems } in items"
+		:key="generateKey(title)"
 	>
 		<n-card
 			size="small"
@@ -23,7 +25,7 @@
 			>
 				<template
 					v-for="(item, itemIndex) in itemItems"
-					:key="itemIndex"
+					:key="generateKey(item)"
 				>
 					<n-flex
 						align="center"

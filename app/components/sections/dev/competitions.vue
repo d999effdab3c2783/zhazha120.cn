@@ -8,6 +8,7 @@
 	import { useArrayFilter } from '~/composables/filter'
 	import { useResponsive } from '~/composables/responsive'
 	import { useDevStore } from '~/stores/dev'
+	import { generateKey } from '~/utils/identity'
 
 	const showFilter = shallowRef(false)
 
@@ -67,8 +68,8 @@
 					:horizontal="!isMobile"
 				>
 					<template
-						v-for="({ name, group, award, href, date }, index) in competitions as DevCompetition[]"
-						:key="index"
+						v-for="{ name, group, award, href, date } in competitions as DevCompetition[]"
+						:key="generateKey(name)"
 					>
 						<n-timeline-item type="success">
 							<template #header>

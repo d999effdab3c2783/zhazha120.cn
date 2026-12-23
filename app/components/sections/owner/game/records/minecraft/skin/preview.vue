@@ -19,6 +19,7 @@
 
 	import { useResponsive } from '~/composables/responsive'
 	import { useGameStore } from '~/stores/game'
+	import { generateKey } from '~/utils/identity'
 
 	const gameStore = useGameStore()
 
@@ -437,8 +438,8 @@
 									<th />
 
 									<template
-										v-for="(part, index) in visibleParts"
-										:key="index"
+										v-for="part in visibleParts"
+										:key="generateKey(part)"
 									>
 										<th>{{ part.label }}</th>
 									</template>
@@ -447,14 +448,14 @@
 
 							<tbody>
 								<tr
-									v-for="(layer, index) in visibleLayers"
-									:key="index"
+									v-for="layer in visibleLayers"
+									:key="generateKey(layer)"
 								>
 									<td>{{ layer.label }}</td>
 
 									<template
-										v-for="(part, partIndex) in visibleParts"
-										:key="partIndex"
+										v-for="part in visibleParts"
+										:key="generateKey(part)"
 									>
 										<td>
 											<n-switch

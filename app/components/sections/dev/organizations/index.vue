@@ -7,6 +7,7 @@
 	import { useArrayFilter } from '~/composables/filter'
 	import { useResponsive } from '~/composables/responsive'
 	import { useDevStore } from '~/stores/dev'
+	import { generateKey } from '~/utils/identity'
 
 	const showFilter = shallowRef(false)
 
@@ -61,7 +62,7 @@
 				>
 					<template
 						v-for="item in organizations"
-						:key="item.name"
+						:key="generateKey(item)"
 					>
 						<n-element
 							class="n-button__patch"

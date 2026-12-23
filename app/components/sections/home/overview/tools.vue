@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 	import { useResponsive } from '~/composables/responsive'
 	import { useToolsStore } from '~/stores/tools'
+	import { generateKey } from '~/utils/identity'
 
 	const toolsStore = useToolsStore()
 
@@ -37,8 +38,8 @@
 				:vertical="isMobile"
 			>
 				<template
-					v-for="({ name, href }, index) in toolsStore.portals"
-					:key="index"
+					v-for="{ name, href } in toolsStore.portals"
+					:key="generateKey(href)"
 				>
 					<custom-redirect
 						#="{ aProps, redirect }"

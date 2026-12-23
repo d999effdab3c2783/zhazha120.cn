@@ -1,6 +1,7 @@
 <script setup lang="ts">
 	import { useResponsive } from '~/composables/responsive'
 	import { useFurryStore } from '~/stores/furry'
+	import { generateKey } from '~/utils/identity'
 
 	const { isMobile } = useResponsive()
 
@@ -18,8 +19,8 @@
 			:vertical="isMobile"
 		>
 			<template
-				v-for="({ icon, name, href }, index) in furryStore.portals"
-				:key="index"
+				v-for="{ icon, name, href } in furryStore.portals"
+				:key="generateKey(href)"
 			>
 				<custom-redirect
 					#="{ aProps, redirect }"

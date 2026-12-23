@@ -1,6 +1,8 @@
 <script setup lang="ts">
 	import type { FurryEventPhoto } from '~/types/furry'
 
+	import { generateKey } from '~/utils/identity'
+
 	defineProps<{
 		readonly items: FurryEventPhoto[]
 	}>()
@@ -18,8 +20,8 @@
 		>
 			<n-image-group>
 				<template
-					v-for="({ src }, index) in items"
-					:key="index"
+					v-for="{ src } in items"
+					:key="generateKey(src)"
 				>
 					<n-image
 						class="[&>img]:w-full"

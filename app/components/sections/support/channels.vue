@@ -1,6 +1,8 @@
 <script setup lang="ts">
 	import type { SupportChannel } from '~/types/support'
 
+	import { generateKey } from '~/utils/identity'
+
 	defineProps<{
 		readonly items: SupportChannel[]
 	}>()
@@ -12,11 +14,11 @@
 		type="segment"
 	>
 		<template
-			v-for="({ name, methods }, index) in items"
-			:key="index"
+			v-for="{ name, methods } in items"
+			:key="generateKey(name)"
 		>
 			<n-tab-pane
-				:name="index"
+				:name="name"
 				:tab="name"
 			>
 				<n-flex
@@ -24,8 +26,8 @@
 					vertical
 				>
 					<template
-						v-for="(methodItem, methodIndex) in methods"
-						:key="methodIndex"
+						v-for="methodItem in methods"
+						:key="generateKey(methodItem)"
 					>
 						<n-card
 							size="small"

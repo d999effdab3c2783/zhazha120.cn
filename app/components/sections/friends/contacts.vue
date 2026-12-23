@@ -4,6 +4,7 @@
 	import { isNotNil } from 'es-toolkit'
 
 	import { useResponsive } from '~/composables/responsive'
+	import { generateKey } from '~/utils/identity'
 
 	defineProps<{
 		readonly item: Friend
@@ -23,8 +24,8 @@
 			:vertical="isMobile"
 		>
 			<template
-				v-for="({ icon, name, href, comment }, index) in item.contacts ?? []"
-				:key="index"
+				v-for="{ icon, name, href, comment } in item.contacts ?? []"
+				:key="generateKey(href)"
 			>
 				<custom-redirect :href="href">
 					<template #default="{ aProps, redirect }">

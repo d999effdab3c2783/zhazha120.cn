@@ -6,6 +6,7 @@
 
 	import { useApiStore } from '~/stores/api'
 	import { useKeyAccuracyCalculatorToolStore } from '~/stores/tools'
+	import { generateKey } from '~/utils/identity'
 
 	const keyAccuracyCalculatorToolStore = useKeyAccuracyCalculatorToolStore()
 	const clipboard = useClipboard()
@@ -110,8 +111,8 @@
 					size="small"
 				>
 					<template
-						v-for="(item, index) in keyAccuracyCalculatorToolStore.result"
-						:key="index"
+						v-for="item in keyAccuracyCalculatorToolStore.result"
+						:key="generateKey(item)"
 					>
 						<n-tag size="small">{{ item.toFixed(2) }}%</n-tag>
 					</template>
@@ -153,8 +154,8 @@
 								vertical
 							>
 								<template
-									v-for="(item, index) in shareLines"
-									:key="index"
+									v-for="item in shareLines"
+									:key="generateKey(item)"
 								>
 									<n-card
 										embedded

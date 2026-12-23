@@ -5,6 +5,7 @@
 
 	import { useArrayFilter } from '~/composables/filter'
 	import { filterArray } from '~/utils/filter'
+	import { generateKey } from '~/utils/identity'
 
 	const props = defineProps<{
 		readonly items: FurryCharacterEntry[]
@@ -37,7 +38,7 @@
 		>
 			<template
 				v-for="item in filteredItems"
-				:key="[item.slug, item.name].join(' - ')"
+				:key="generateKey(item)"
 			>
 				<n-element :style="{ '--v-fade-leave-duration': 0 }">
 					<sections-furry-characters-item :item="item">

@@ -6,6 +6,7 @@
 	import { useArrayFilter } from '~/composables/filter'
 	import { useResponsive } from '~/composables/responsive'
 	import { filterArray } from '~/utils/filter'
+	import { generateKey } from '~/utils/identity'
 
 	const props = defineProps<{
 		readonly items: FriendEntry[]
@@ -40,7 +41,7 @@
 		>
 			<template
 				v-for="item in filteredItems"
-				:key="[item.slug, item.name].join(' - ')"
+				:key="generateKey(item)"
 			>
 				<n-grid-item :style="{ '--v-fade-leave-duration': 0 }">
 					<sections-friends-item :item="item">

@@ -4,6 +4,7 @@
 	import { isNotNil } from 'es-toolkit'
 
 	import { useResponsive } from '~/composables/responsive'
+	import { generateKey } from '~/utils/identity'
 
 	defineProps<{
 		readonly items: FurryCharacterButton[]
@@ -23,8 +24,8 @@
 			:vertical="isMobile"
 		>
 			<template
-				v-for="({ icon, name, href }, index) in items"
-				:key="index"
+				v-for="{ icon, name, href } in items"
+				:key="generateKey(href)"
 			>
 				<custom-redirect
 					#="{ aProps, redirect }"

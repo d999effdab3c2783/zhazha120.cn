@@ -4,6 +4,7 @@
 	import { isNotNil } from 'es-toolkit'
 
 	import { tags as tagMappings } from '~/stores/dev/projects'
+	import { generateKey } from '~/utils/identity'
 
 	defineProps<{
 		readonly item: BaseDevProject
@@ -26,8 +27,8 @@
 
 			<n-flex size="small">
 				<template
-					v-for="(tag, index) in item.tags"
-					:key="index"
+					v-for="tag in item.tags"
+					:key="generateKey(tag)"
 				>
 					<n-tag class="py-1 h-full">
 						<n-flex

@@ -1,6 +1,8 @@
 <script lang="ts" setup>
 	import type { OwnerBirthdayCongratulation } from '~/types/owner'
 
+	import { generateKey } from '~/utils/identity'
+
 	defineProps<{
 		readonly items: OwnerBirthdayCongratulation[]
 	}>()
@@ -18,8 +20,8 @@
 		>
 			<n-image-group>
 				<template
-					v-for="({ src }, index) in items"
-					:key="index"
+					v-for="{ src } in items"
+					:key="generateKey(src)"
 				>
 					<n-image
 						class="[&>img]:w-full"

@@ -3,6 +3,7 @@
 
 	import { useResponsive } from '~/composables/responsive'
 	import { useOwnerStore } from '~/stores/owner'
+	import { generateKey } from '~/utils/identity'
 
 	const ownerStore = useOwnerStore()
 
@@ -29,8 +30,8 @@
 			>
 				<n-timeline :horizontal="!isMobile">
 					<template
-						v-for="(age, index) in differenceInYears(new Date(), ownerStore.birthday.date) + 1"
-						:key="index"
+						v-for="age in differenceInYears(new Date(), ownerStore.birthday.date) + 1"
+						:key="generateKey(age)"
 					>
 						<n-timeline-item type="success">
 							<template #header>
