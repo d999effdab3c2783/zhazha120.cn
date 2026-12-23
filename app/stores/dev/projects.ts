@@ -149,5 +149,12 @@ export default [
 		repo: 'we_desktop',
 		tags: ['completed'],
 		type: 'github'
+	},
+	{
+		name: '基于数据驱动的行为监测与习惯养成应用',
+		owner: 'c794b7b0331e4cf3',
+		repo: 'BehaviorSystem',
+		tags: ['completed'],
+		type: 'github'
 	}
 ] as const satisfies DevProject[]
