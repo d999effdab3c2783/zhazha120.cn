@@ -1,4 +1,13 @@
 export default defineNuxtConfig({
+	modules: [
+		'@nuxt/scripts',
+		'@unocss/nuxt',
+		'@pinia/nuxt',
+		'pinia-plugin-persistedstate/nuxt',
+		'@vueuse/nuxt',
+		'@vueuse/motion/nuxt',
+		'lenis/nuxt'
+	],
 	$production: {
 		scripts: {
 			registry: {
@@ -8,6 +17,10 @@ export default defineNuxtConfig({
 				}
 			}
 		}
+	},
+	ssr: false,
+	imports: {
+		autoImport: false
 	},
 	app: {
 		head: {
@@ -21,24 +34,11 @@ export default defineNuxtConfig({
 			name: 'v-page'
 		}
 	},
-	compatibilityDate: 'latest',
 	css: [
 		'@chinese-fonts/yozai/dist/Yozai-Medium/result.css',
 		'@chinese-fonts/xiaolai/dist/Xiaolai/result.css',
 		'~/styles/global.scss',
 		'~/styles/transitions/page.scss'
 	],
-	imports: {
-		autoImport: false
-	},
-	modules: [
-		'@nuxt/scripts',
-		'@unocss/nuxt',
-		'@pinia/nuxt',
-		'pinia-plugin-persistedstate/nuxt',
-		'@vueuse/nuxt',
-		'@vueuse/motion/nuxt',
-		'lenis/nuxt'
-	],
-	ssr: false
+	compatibilityDate: 'latest'
 })

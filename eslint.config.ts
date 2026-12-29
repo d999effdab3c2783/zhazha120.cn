@@ -2,8 +2,14 @@ import { createConfigForNuxt as defineConfig } from '@nuxt/eslint-config'
 import unocss from '@unocss/eslint-config/flat'
 import oxlint from 'eslint-plugin-oxlint'
 
+import oxlintConfig from './oxlint.config'
+
 export default defineConfig({
 	features: {
+		nuxt: {
+			sortConfigKeys: true
+		},
+		standalone: true,
 		typescript: true
 	}
 })
@@ -12,7 +18,8 @@ export default defineConfig({
 			'vue/attributes-order': [
 				'warn',
 				{
-					alphabetical: true
+					alphabetical: true,
+					ignoreVBindObject: false
 				}
 			],
 			'vue/block-order': 'error',
@@ -21,4 +28,4 @@ export default defineConfig({
 			'vue/valid-template-root': 'off'
 		}
 	})
-	.append([...oxlint.configs['flat/all'], unocss])
+	.append([...oxlint.buildFromOxlintConfig(oxlintConfig), unocss])

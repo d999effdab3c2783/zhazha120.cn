@@ -2,6 +2,12 @@ import { defineConfig } from 'oxfmt'
 
 export default defineConfig({
 	arrowParens: 'avoid',
+	associations: [
+		{
+			files: ['**/*.xml', '**/*.svg'],
+			language: 'html'
+		}
+	],
 	insertFinalNewline: false,
 	printWidth: 120,
 	semi: false,

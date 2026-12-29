@@ -10,6 +10,9 @@ export default defineConfig({
 		style: 'allow',
 		suspicious: 'error'
 	},
+	ignorePatterns: [
+		'nuxt.config.ts' // eslint.config.ts:10
+	],
 	options: {
 		typeAware: true,
 		typeCheck: true
