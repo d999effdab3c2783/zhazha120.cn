@@ -278,7 +278,7 @@
 							return
 						}
 
-						// @ts-ignore
+						// @ts-expect-error: dynamic table
 						newViewer.playerObject.skin[part][layer].visible = state
 					}
 				})

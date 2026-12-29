@@ -1,8 +1,23 @@
-<script lang="ts">
-	import { extend } from '@colordx/core'
+<script lang="ts" setup>
+	import type { ComponentPublicInstance } from 'vue'
+
+	import { colordx, extend } from '@colordx/core'
 	import mix from '@colordx/core/plugins/mix'
+	import {
+		useDevicePixelRatio,
+		useElementVisibility,
+		useEventListener,
+		useMouseInElement,
+		usePageLeave,
+		useRafFn,
+		useResizeObserver
+	} from '@vueuse/core'
+	import { clsx } from 'clsx'
+	import { isNil, isNotNil } from 'es-toolkit'
 	import { gsap } from 'gsap'
 	import { InertiaPlugin } from 'gsap/InertiaPlugin'
+	import { useLenis } from 'lenis/vue'
+	import { computed, nextTick, onWatcherCleanup, shallowReactive, shallowRef, useTemplateRef, watch } from 'vue'
 
 	export type Dot = {
 		cx: number
@@ -17,25 +32,6 @@
 	extend([mix])
 
 	gsap.registerPlugin(InertiaPlugin)
-</script>
-
-<script setup lang="ts">
-	import type { ComponentPublicInstance } from 'vue'
-
-	import { colordx } from '@colordx/core'
-	import {
-		useDevicePixelRatio,
-		useElementVisibility,
-		useEventListener,
-		useMouseInElement,
-		usePageLeave,
-		useRafFn,
-		useResizeObserver
-	} from '@vueuse/core'
-	import { clsx } from 'clsx'
-	import { isNil, isNotNil } from 'es-toolkit'
-	import { useLenis } from 'lenis/vue'
-	import { computed, nextTick, onWatcherCleanup, shallowReactive, shallowRef, useTemplateRef, watch } from 'vue'
 
 	const props = withDefaults(
 		defineProps<

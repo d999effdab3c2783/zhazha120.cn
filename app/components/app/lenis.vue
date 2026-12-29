@@ -1,20 +1,18 @@
-<script lang="ts">
+<script lang="ts" setup>
+	import { isNil, once } from 'es-toolkit'
 	import { gsap } from 'gsap'
 	import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-	gsap.registerPlugin(ScrollTrigger)
-</script>
-
-<script setup lang="ts">
-	import { isNil } from 'es-toolkit'
-	import { onWatcherCleanup, useTemplateRef } from 'vue'
-	import { watch } from 'vue'
+	import { onWatcherCleanup, useTemplateRef, watch } from 'vue'
 
 	import { useLenisStore } from '~/stores/lenis'
 
 	const lenisRef = useTemplateRef('lenisRef')
 
 	const lenisStore = useLenisStore()
+
+	const setupGSAP = once(() => {
+		gsap.registerPlugin(ScrollTrigger)
+	})
 
 	watch(
 		[lenisRef, () => lenisStore.options],
@@ -36,9 +34,11 @@
 					lenis.raf(time * 1000)
 				}
 
-				gsap.ticker.add(handleTicker)
+				setupGSAP()
 
+				gsap.ticker.add(handleTicker)
 				gsap.ticker.lagSmoothing(0)
+
 				ScrollTrigger.refresh()
 
 				onWatcherCleanup(() => {

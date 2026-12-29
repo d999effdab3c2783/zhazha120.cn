@@ -1,15 +1,13 @@
-<script lang="ts">
+<script lang="ts" setup>
 	import type { DivingFishMaimaiBest50 } from '~/types/game'
 
-	export type ChartType = keyof DivingFishMaimaiBest50['charts']
-</script>
-
-<script lang="ts" setup>
 	import { isNotNil } from 'es-toolkit'
 	import { get } from 'es-toolkit/compat'
 	import { computed, shallowRef } from 'vue'
 
 	import { difficultyColorMappings } from '~/stores/owner/game/records/maimai'
+
+	export type ChartType = keyof DivingFishMaimaiBest50['charts']
 
 	const props = defineProps<{
 		readonly index: number
@@ -18,21 +16,12 @@
 
 	const currentCoverIndex = shallowRef(0)
 	const currentCover = computed(() => {
-		switch (currentCoverIndex.value) {
-			case 0:
-				const lxnsCoverId = props.item.song_id % 1e4
+		if (currentCoverIndex.value === 0) {
+			return `https://assets.lxns.net/maimai/jacket/${props.item.song_id % 1e4}.png`
+		}
 
-				return `https://assets.lxns.net/maimai/jacket/${lxnsCoverId}.png`
-			case 1:
-				let divingFishCover = 0
-
-				if (props.item.song_id > 10000 && props.item.song_id <= 11000) {
-					divingFishCover = -10000
-				}
-
-				const divingFishCoverId = String(props.item.song_id + divingFishCover).padStart(5, '0')
-
-				return `https://www.diving-fish.com/covers/${divingFishCoverId}.png`
+		if (currentCoverIndex.value === 1) {
+			return `https://www.diving-fish.com/covers/${String(props.item.song_id % 1e4).padStart(5, '0')}.png`
 		}
 
 		return null

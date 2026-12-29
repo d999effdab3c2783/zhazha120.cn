@@ -2,8 +2,7 @@ import type { UnknownRecord } from 'es-toolkit/types'
 import type { MaybeRefOrGetter } from 'vue'
 
 import { isNil } from 'es-toolkit'
-import { computed, toValue, watch } from 'vue'
-import { shallowRef } from 'vue'
+import { computed, shallowRef, toValue, watch } from 'vue'
 
 import { filterArray } from '~/utils/filter'
 

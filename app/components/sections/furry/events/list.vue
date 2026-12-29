@@ -1,5 +1,15 @@
-<script lang="ts">
+<script lang="ts" setup>
 	import type { FurryEventEntry } from '~/types/furry'
+
+	import { clsx } from 'clsx'
+	import { eachDayOfInterval } from 'date-fns'
+	import { groupBy, isNil, sortKeys } from 'es-toolkit'
+	import { get, set } from 'es-toolkit/compat'
+	import { computed } from 'vue'
+
+	import { useArrayFilter } from '~/composables/filter'
+	import { useResponsive } from '~/composables/responsive'
+	import { generateKey } from '~/utils/identity'
 
 	export type Indexes = {
 		[year: string]: {
@@ -14,18 +24,6 @@
 		readonly month: number
 		readonly date: number
 	}
-</script>
-
-<script setup lang="ts">
-	import { clsx } from 'clsx'
-	import { eachDayOfInterval } from 'date-fns'
-	import { groupBy, isNil, sortKeys } from 'es-toolkit'
-	import { get, set } from 'es-toolkit/compat'
-	import { computed } from 'vue'
-
-	import { useArrayFilter } from '~/composables/filter'
-	import { useResponsive } from '~/composables/responsive'
-	import { generateKey } from '~/utils/identity'
 
 	const props = defineProps<{
 		readonly items: FurryEventEntry[]

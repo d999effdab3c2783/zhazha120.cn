@@ -1,9 +1,8 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 	import type { DevStack } from '~/types/dev'
 
 	import { groupBy } from 'es-toolkit'
-	import { computed, toValue } from 'vue'
-	import { shallowRef } from 'vue'
+	import { computed, shallowRef, toValue } from 'vue'
 
 	import { useArrayFilter } from '~/composables/filter'
 	import { useResponsive } from '~/composables/responsive'

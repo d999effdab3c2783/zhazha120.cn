@@ -1,16 +1,14 @@
-<script lang="ts">
+<script lang="ts" setup>
 	import type { ThemeMode } from '~/types/theme'
+
+	import { useThemeStore } from '~/stores/theme'
+	import { generateKey } from '~/utils/identity'
 
 	export type ThemeOption = {
 		readonly icon: string
 		readonly name: string
 		readonly value: ThemeMode
 	}
-</script>
-
-<script setup lang="ts">
-	import { useThemeStore } from '~/stores/theme'
-	import { generateKey } from '~/utils/identity'
 
 	const themeStore = useThemeStore()
 

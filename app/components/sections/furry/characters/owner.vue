@@ -1,8 +1,7 @@
 <script setup lang="ts">
 	import type { FurryCharacter } from '~/types/furry'
 
-	import { isNotNil } from 'es-toolkit'
-	import { isNil } from 'es-toolkit'
+	import { isNil, isNotNil } from 'es-toolkit'
 	import { computed } from 'vue'
 
 	import { useFriendsStore } from '~/stores/friends'

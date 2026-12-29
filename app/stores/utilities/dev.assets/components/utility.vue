@@ -1,8 +1,4 @@
-<script lang="ts">
-	export type ArrayChecks = Record<number, boolean>
-</script>
-
-<script setup lang="ts">
+<script lang="ts" setup>
 	import { isNotNil } from 'es-toolkit'
 	import { set } from 'es-toolkit/compat'
 	import { shallowReactive } from 'vue'
@@ -10,6 +6,8 @@
 	import { useResponsive } from '~/composables/responsive'
 	import { useAssetsStore } from '~/stores/assets'
 	import { generateKey } from '~/utils/identity'
+
+	export type ArrayChecks = Record<number, boolean>
 
 	const assetsStore = useAssetsStore()
 
