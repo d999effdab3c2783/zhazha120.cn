@@ -1,4 +1,5 @@
 import { isNotNil, isPlainObject } from 'es-toolkit'
+import { nanoid } from 'nanoid'
 
 const objectMap = new WeakMap<object, string>()
 const primitiveMap = new Map<string, string>()
@@ -11,7 +12,7 @@ export const generateKey = (value: unknown): string => {
 			return cachedKey
 		}
 
-		const key = crypto.randomUUID()
+		const key = nanoid()
 		objectMap.set(value, key)
 		return key
 	}
@@ -23,7 +24,7 @@ export const generateKey = (value: unknown): string => {
 		return cachedKey
 	}
 
-	const key = crypto.randomUUID()
+	const key = nanoid()
 	primitiveMap.set(primitiveKey, key)
 	return key
 }
