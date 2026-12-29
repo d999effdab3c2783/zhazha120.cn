@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 	import { navigateTo, useRouter } from '#app'
 
 	const router = useRouter()
@@ -23,7 +23,7 @@
 		size="small"
 		vertical
 	>
-		<sections-404-text>无内容</sections-404-text>
+		<bits-fuzzy-text>无内容</bits-fuzzy-text>
 
 		<n-button
 			class="mt-10"
