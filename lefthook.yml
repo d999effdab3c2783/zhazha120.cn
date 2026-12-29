@@ -1,0 +1,9 @@
+pre-commit:
+    parallel: true
+    commands:
+        oxfmt:
+            run: mise x -- nub x oxfmt --check --no-error-on-unmatched-pattern {staged_files}
+        oxlint:
+            run: mise x -- nub x oxlint --no-error-on-unmatched-pattern {staged_files}
+        eslint:
+            run: mise x -- nub x eslint {staged_files}

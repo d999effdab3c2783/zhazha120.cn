@@ -1,4 +1,0 @@
-oxlint
-eslint
-
-oxfmt --check
