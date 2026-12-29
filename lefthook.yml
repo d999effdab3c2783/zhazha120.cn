@@ -7,3 +7,8 @@ pre-commit:
             run: mise x -- nub x oxlint --no-error-on-unmatched-pattern {staged_files}
         eslint:
             run: mise x -- nub x eslint {staged_files}
+
+pre-push:
+    commands:
+        knip:
+            run: mise x -- nub x knip --no-progress
