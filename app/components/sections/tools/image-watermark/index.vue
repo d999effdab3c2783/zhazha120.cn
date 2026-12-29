@@ -7,7 +7,9 @@
 	import { useImageWatermarkToolStore } from '~/stores/tools'
 
 	const imageWatermarkToolStore = useImageWatermarkToolStore()
-	const fileObjectUrl = useObjectUrl(() => imageWatermarkToolStore.file)
+	const fileObjectUrl = useObjectUrl(() => {
+		return imageWatermarkToolStore.file
+	})
 
 	const containerRef = useTemplateRef('containerRef')
 

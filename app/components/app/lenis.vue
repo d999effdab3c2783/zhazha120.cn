@@ -15,7 +15,12 @@
 	})
 
 	watch(
-		[lenisRef, () => lenisStore.options],
+		[
+			lenisRef,
+			() => {
+				return lenisStore.options
+			}
+		],
 		([newLenisRef, newOptions]) => {
 			if (isNil(newLenisRef)) {
 				return

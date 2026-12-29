@@ -23,9 +23,9 @@ export default defineNuxtModule({
 
 					let i = 0
 
-					const bundles = Object.entries(bundle).filter(
-						([fileName, asset]) => asset.type === 'asset' && fileName.toLowerCase().endsWith('.bin')
-					)
+					const bundles = Object.entries(bundle).filter(([fileName, asset]) => {
+						return asset.type === 'asset' && fileName.toLowerCase().endsWith('.bin')
+					})
 
 					await Promise.all(
 						bundles.map(async ([fileName, asset], index) => {

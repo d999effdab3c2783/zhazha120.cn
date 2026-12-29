@@ -8,5 +8,7 @@ export default {
 	icon: 'i-material-symbols:work-update-outline',
 	name: '资源',
 
-	render: () => <Component />
+	render: () => {
+		return <Component />
+	}
 } as const satisfies Utility

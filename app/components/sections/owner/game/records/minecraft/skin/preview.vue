@@ -209,7 +209,12 @@
 	] as const satisfies SelectOption[]
 
 	watch(
-		[viewer, () => config],
+		[
+			viewer,
+			() => {
+				return config
+			}
+		],
 		([newViewer, newConfig]) => {
 			if (isNil(newViewer)) {
 				return

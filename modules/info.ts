@@ -15,7 +15,9 @@ export default defineNuxtModule({
 
 		addTypeTemplate({
 			filename: 'types/info.d.ts',
-			getContents: () => '/// <reference types="unplugin-info/client" />'
+			getContents: () => {
+				return '/// <reference types="unplugin-info/client" />'
+			}
 		})
 	}
 })

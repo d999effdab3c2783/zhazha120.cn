@@ -8,7 +8,7 @@
 	/>
 </template>
 
-<script setup lang="ts">
+<script lang="ts" setup>
 	import type { VNode } from 'vue'
 
 	import { computed, onBeforeUnmount, onMounted, useSlots, useTemplateRef, watch } from 'vue'
@@ -78,7 +78,9 @@
 	const BURST_ATTACK = 70
 	const BURST_DECAY = 240
 
-	const followsText = (value?: string) => !value || /^(currentcolor|inherit)$/i.test(value)
+	const followsText = (value?: string) => {
+		return !value || /^(currentcolor|inherit)$/i.test(value)
+	}
 
 	let colorProbe: CanvasRenderingContext2D | null = null
 
@@ -87,9 +89,13 @@
 			const probe = document.createElement('canvas')
 			probe.width = 1
 			probe.height = 1
-			colorProbe = probe.getContext('2d', { willReadFrequently: true })
+			colorProbe = probe.getContext('2d', {
+				willReadFrequently: true
+			})
 		}
-		if (!colorProbe) return [255, 255, 255]
+		if (!colorProbe) {
+			return [255, 255, 255]
+		}
 		colorProbe.clearRect(0, 0, 1, 1)
 		colorProbe.fillStyle = '#000'
 		colorProbe.fillStyle = value
@@ -98,36 +104,55 @@
 		return [r, g, b]
 	}
 
-	const channelColor = (rgb: Rgb, channel: number, additive: boolean) =>
-		`rgb(${rgb.map((value, index) => (index === channel ? value : additive ? 0 : 255)).join(',')})`
+	const channelColor = (rgb: Rgb, channel: number, additive: boolean) => {
+		return `rgb(${rgb
+			.map((value, index) => {
+				return index === channel ? value : additive ? 0 : 255
+			})
+			.join(',')})`
+	}
 
 	const canvasRef = useTemplateRef<HTMLCanvasElement>('canvasRef')
 	const slots = useSlots()
 
-	const extractText = (nodes: VNode[]): string =>
-		nodes
+	const extractText = (nodes: VNode[]): string => {
+		return nodes
 			.map(node => {
-				if (typeof node.children === 'string') return node.children
-				if (Array.isArray(node.children)) return extractText(node.children as VNode[])
+				if (typeof node.children === 'string') {
+					return node.children
+				}
+				if (Array.isArray(node.children)) {
+					return extractText(node.children as VNode[])
+				}
 				return ''
 			})
 			.join('')
+	}
 
-	const text = computed(() => extractText(slots.default?.() ?? []).trim())
-	const gradientKey = computed(() =>
-		Array.isArray(props.gradient) && props.gradient.length >= 2 ? props.gradient.join('|') : ''
-	)
-	const splitOn = computed(() => props.colorSplit > 0)
+	const text = computed(() => {
+		return extractText(slots.default?.() ?? []).trim()
+	})
+	const gradientKey = computed(() => {
+		return Array.isArray(props.gradient) && props.gradient.length >= 2 ? props.gradient.join('|') : ''
+	})
+	const splitOn = computed(() => {
+		return props.colorSplit > 0
+	})
 
 	let glitching = false
-	const introState = { done: !props.intro, start: 0 }
+	const introState = {
+		done: !props.intro,
+		start: 0
+	}
 	let stopGlitch: (() => void) | null = null
 	let stopRender: (() => void) | null = null
 
 	const startGlitch = () => {
 		stopGlitch?.()
 		stopGlitch = null
-		if (!props.glitchMode) return
+		if (!props.glitchMode) {
+			return
+		}
 		const glitchInterval = props.glitchInterval
 		const glitchDuration = props.glitchDuration
 		let startTimer: ReturnType<typeof setTimeout>
@@ -149,7 +174,9 @@
 		}
 	}
 
-	const pixelRatio = () => Math.min(window.devicePixelRatio || 1, 2)
+	const pixelRatio = () => {
+		return Math.min(window.devicePixelRatio || 1, 2)
+	}
 
 	const startRender = () => {
 		stopRender?.()
@@ -173,10 +200,23 @@
 		const channels: ChannelLayer[] = split
 			? [0, 1, 2].map(() => {
 					const layer = document.createElement('canvas')
-					return { canvas: layer, ctx: layer.getContext('2d') }
+					return {
+						canvas: layer,
+						ctx: layer.getContext('2d')
+					}
 				})
 			: []
-		if (!canvas || !ctx || !sourceCtx || !scratchCtx || channels.some(channel => !channel.ctx)) return
+		if (
+			!canvas ||
+			!ctx ||
+			!sourceCtx ||
+			!scratchCtx ||
+			channels.some(channel => {
+				return !channel.ctx
+			})
+		) {
+			return
+		}
 		const layers = channels as { canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D }[]
 
 		const reduceMotion = false
@@ -206,16 +246,32 @@
 		let fontPx = 16
 		let rows = new Int32Array(1)
 		let cols = new Int32Array(1)
-		let box = { ascent: 0, cssHeight: 0, cssWidth: 0, height: 0, left: 0, width: 0 }
+		let box = {
+			ascent: 0,
+			cssHeight: 0,
+			cssWidth: 0,
+			height: 0,
+			left: 0,
+			width: 0
+		}
 
-		const family = () =>
-			fontFamily === 'inherit' ? getComputedStyle(canvas).fontFamily || 'sans-serif' : fontFamily
-		const font = () => `${fontWeight} ${fontPx}px ${family()}`
-		const resolveInk = () => (usesInk ? getComputedStyle(canvas).color || '#000' : color)
-		const introPending = () => !introState.done && props.intro && !reduceMotion
+		const family = () => {
+			return fontFamily === 'inherit' ? getComputedStyle(canvas).fontFamily || 'sans-serif' : fontFamily
+		}
+		const font = () => {
+			return `${fontWeight} ${fontPx}px ${family()}`
+		}
+		const resolveInk = () => {
+			return usesInk ? getComputedStyle(canvas).color || '#000' : color
+		}
+		const introPending = () => {
+			return !introState.done && props.intro && !reduceMotion
+		}
 
 		const measureFontSize = () => {
-			if (typeof fontSize === 'number') return fontSize
+			if (typeof fontSize === 'number') {
+				return fontSize
+			}
 			const probe = document.createElement('span')
 			probe.style.fontSize = fontSize
 			;(canvas.parentElement || document.body).appendChild(probe)
@@ -239,7 +295,9 @@
 			if (gradient) {
 				const stops = gradient.split('|')
 				const fill = targetCtx.createLinearGradient(0, 0, box.width + inset * 2, 0)
-				stops.forEach((stop, index) => fill.addColorStop(index / (stops.length - 1), tone(stop)))
+				stops.forEach((stop, index) => {
+					return fill.addColorStop(index / (stops.length - 1), tone(stop))
+				})
 				targetCtx.fillStyle = fill
 			} else {
 				targetCtx.fillStyle = tone(ink)
@@ -256,17 +314,25 @@
 		}
 
 		const paintSource = () => {
-			paintText(source, sourceCtx, value => value)
-			if (!split) return
+			paintText(source, sourceCtx, value => {
+				return value
+			})
+			if (!split) {
+				return
+			}
 			const tones = (gradient ? gradient.split('|') : [ink]).map(toRgb)
 			const light =
-				tones.reduce((sum, [r, g, b]) => sum + (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255, 0) /
+				tones.reduce((sum, [r, g, b]) => {
+					return sum + (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255
+				}, 0) /
 					tones.length >=
 				0.5
 			blend = light ? 'lighter' : 'multiply'
-			layers.forEach((channel, index) =>
-				paintText(channel.canvas, channel.ctx, value => channelColor(toRgb(value), index, light))
-			)
+			layers.forEach((channel, index) => {
+				return paintText(channel.canvas, channel.ctx, value => {
+					return channelColor(toRgb(value), index, light)
+				})
+			})
 		}
 
 		const fuzz = (image: HTMLCanvasElement, shift: number, jitter: number, step: number, amp: number) => {
@@ -276,7 +342,9 @@
 			const oy = Math.round(padY * dpr)
 			const sx = direction === 'vertical' ? 0 : shift
 			const sy = direction === 'vertical' ? shift : 0
-			const wobble = () => (jitter ? Math.round((Math.random() - 0.5) * jitter) : 0)
+			const wobble = () => {
+				return jitter ? Math.round((Math.random() - 0.5) * jitter) : 0
+			}
 			if (amp < 0.5) {
 				ctx.drawImage(image, ox + sx, oy + sy)
 				return
@@ -290,12 +358,16 @@
 			}
 			const both = direction === 'both'
 			const target = both ? scratchCtx : ctx
-			if (both) scratchCtx.clearRect(0, 0, scratch.width, scratch.height)
+			if (both) {
+				scratchCtx.clearRect(0, 0, scratch.width, scratch.height)
+			}
 			for (let y = 0, index = 0; y < sh; y += step, index++) {
 				const h = Math.min(step, sh - y)
 				target.drawImage(image, 0, y, sw, h, ox + rows[index] + wobble() + sx, both ? y : oy + y, sw, h)
 			}
-			if (!both) return
+			if (!both) {
+				return
+			}
 			const reach = Math.ceil(amp / 2 + Math.abs(sx) + jitter / 2) + 1
 			const from = Math.max(0, Math.floor((ox - reach) / step) * step)
 			const to = Math.min(scratch.width, ox + sw + reach)
@@ -351,7 +423,9 @@
 			let width = left + (metrics.actualBoundingBoxRight ?? metrics.width)
 			if (letterSpacing !== 0) {
 				width = -letterSpacing
-				for (const char of textValue) width += sourceCtx.measureText(char).width + letterSpacing
+				for (const char of textValue) {
+					width += sourceCtx.measureText(char).width + letterSpacing
+				}
 			}
 			const ascent = metrics.actualBoundingBoxAscent ?? fontPx
 			const descent = metrics.actualBoundingBoxDescent ?? fontPx * 0.2
@@ -375,7 +449,9 @@
 			cols = new Int32Array(canvas.width + 1)
 			canvas.style.width = `${box.cssWidth}px`
 			canvas.style.height = `${box.cssHeight}px`
-			if (introPending() && !introState.start) canvas.style.opacity = '0'
+			if (introPending() && !introState.start) {
+				canvas.style.opacity = '0'
+			}
 			ink = resolveInk()
 			paintSource()
 			built = true
@@ -384,10 +460,14 @@
 
 		const tick = (now: number) => {
 			frame = 0
-			if (cancelled || !visible) return
+			if (cancelled || !visible) {
+				return
+			}
 			frame = requestAnimationFrame(tick)
 			const interval = 1000 / Math.max(1, props.fps)
-			if (now - lastFrame < interval - 1) return
+			if (now - lastFrame < interval - 1) {
+				return
+			}
 			lastFrame = Math.max(lastFrame + interval, now - interval)
 			if (usesInk && now - lastInkCheck > 250) {
 				lastInkCheck = now
@@ -410,7 +490,9 @@
 			const goal = clicking || glitching ? 1 : active
 			if (props.transitionDuration > 0) {
 				eased += (goal - eased) * (1 - Math.pow(0.05, 1 / props.transitionDuration))
-				if (Math.abs(goal - eased) < 0.002) eased = goal
+				if (Math.abs(goal - eased) < 0.002) {
+					eased = goal
+				}
 			} else {
 				eased = goal
 			}
@@ -435,18 +517,24 @@
 					introState.done = true
 					canvas.style.opacity = ''
 				} else {
-					if (!introState.start) introState.start = now
+					if (!introState.start) {
+						introState.start = now
+					}
 					const progress = Math.min(1, (now - introState.start) / Math.max(1, props.introDuration))
 					const envelope = Math.pow(1 - progress, 2.5)
 					level += (INTRO_PEAK - level) * envelope
 					energy = Math.max(energy, envelope)
 					canvas.style.opacity = progress < 0.3 ? (1 - Math.pow(1 - progress / 0.3, 2)).toFixed(3) : ''
-					if (progress >= 1) introState.done = true
+					if (progress >= 1) {
+						introState.done = true
+					}
 				}
 			}
 			intensity = level
 			coarse = 1 + 3 * energy * energy
-			if (intensity === 0 && drawn === 0) return
+			if (intensity === 0 && drawn === 0) {
+				return
+			}
 			draw()
 		}
 
@@ -454,14 +542,18 @@
 			typeof IntersectionObserver !== 'undefined'
 				? new IntersectionObserver(([entry]) => {
 						visible = entry.isIntersecting
-						if (visible && built && !frame && !cancelled) frame = requestAnimationFrame(tick)
+						if (visible && built && !frame && !cancelled) {
+							frame = requestAnimationFrame(tick)
+						}
 					})
 				: null
 		observer?.observe(canvas)
 
 		const isOverText = (event: PointerEvent) => {
 			const rect = canvas.getBoundingClientRect()
-			if (!built || !rect.width || !rect.height) return false
+			if (!built || !rect.width || !rect.height) {
+				return false
+			}
 			const x = ((event.clientX - rect.left) * box.cssWidth) / rect.width
 			const y = ((event.clientY - rect.top) * box.cssHeight) / rect.height
 			const left = padX + inset
@@ -473,7 +565,9 @@
 		}
 
 		const handlePointerUp = (event: PointerEvent) => {
-			if (event.pointerType !== 'mouse') hovering = false
+			if (event.pointerType !== 'mouse') {
+				hovering = false
+			}
 		}
 
 		const handlePointerLeave = () => {
@@ -485,7 +579,9 @@
 				burstAt = performance.now()
 				return
 			}
-			if (!props.clickEffect) return
+			if (!props.clickEffect) {
+				return
+			}
 			clicking = true
 			clearTimeout(clickTimer)
 			clickTimer = setTimeout(() => {
@@ -496,7 +592,9 @@
 		const handleResize = () => {
 			cancelAnimationFrame(resizeFrame)
 			resizeFrame = requestAnimationFrame(() => {
-				if (built && (measureFontSize() !== fontPx || pixelRatio() !== dpr)) build()
+				if (built && (measureFontSize() !== fontPx || pixelRatio() !== dpr)) {
+					build()
+				}
 			})
 		}
 
@@ -515,9 +613,13 @@
 			} catch {
 				await document.fonts?.ready
 			}
-			if (cancelled) return
+			if (cancelled) {
+				return
+			}
 			build()
-			if (visible && !frame) frame = requestAnimationFrame(tick)
+			if (visible && !frame) {
+				frame = requestAnimationFrame(tick)
+			}
 		}
 
 		start()
@@ -543,19 +645,46 @@
 		startRender()
 	})
 
-	watch([() => props.glitchMode, () => props.glitchInterval, () => props.glitchDuration], startGlitch)
+	watch(
+		[
+			() => {
+				return props.glitchMode
+			},
+			() => {
+				return props.glitchInterval
+			},
+			() => {
+				return props.glitchDuration
+			}
+		],
+		startGlitch
+	)
 
 	watch(
 		[
 			text,
-			() => props.fontSize,
-			() => props.fontWeight,
-			() => props.fontFamily,
-			() => props.color,
+			() => {
+				return props.fontSize
+			},
+			() => {
+				return props.fontWeight
+			},
+			() => {
+				return props.fontFamily
+			},
+			() => {
+				return props.color
+			},
 			gradientKey,
-			() => props.letterSpacing,
-			() => props.fuzzRange,
-			() => props.direction,
+			() => {
+				return props.letterSpacing
+			},
+			() => {
+				return props.fuzzRange
+			},
+			() => {
+				return props.direction
+			},
 			splitOn
 		],
 		startRender

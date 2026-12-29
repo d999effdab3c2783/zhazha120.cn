@@ -19,6 +19,8 @@ export default defineConfig({
 	},
 	plugins: ['eslint', 'typescript', 'unicorn', 'oxc', 'import', 'jsdoc', 'node', 'promise', 'vue'],
 	rules: {
+		'arrow-body-style': ['warn', 'always'],
+		curly: 'warn',
 		'import/consistent-type-specifier-style': ['error', 'prefer-top-level'],
 		'sort-imports': [
 			'warn',

@@ -23,7 +23,9 @@
 	const utilityStore = useUtilityStore()
 
 	watch(
-		() => magicKeys[footerStore.utility.hotkey],
+		() => {
+			return magicKeys[footerStore.utility.hotkey]
+		},
 		newState => {
 			if (isNil(modalRef.value)) {
 				return

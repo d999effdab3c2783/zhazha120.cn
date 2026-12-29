@@ -51,18 +51,42 @@
 			}>
 		>(),
 		{
-			activeColor: () => 'white',
-			baseColor: () => 'black',
-			class: () => 'size-full',
-			dotSize: () => 16,
-			gap: () => 32,
-			maxSpeed: () => 5000,
-			proximity: () => 150,
-			resistance: () => 750,
-			returnDuration: () => 1.5,
-			shockRadius: () => 250,
-			shockStrength: () => 5,
-			speedTrigger: () => 100
+			activeColor: () => {
+				return 'white'
+			},
+			baseColor: () => {
+				return 'black'
+			},
+			class: () => {
+				return 'size-full'
+			},
+			dotSize: () => {
+				return 16
+			},
+			gap: () => {
+				return 32
+			},
+			maxSpeed: () => {
+				return 5000
+			},
+			proximity: () => {
+				return 150
+			},
+			resistance: () => {
+				return 750
+			},
+			returnDuration: () => {
+				return 1.5
+			},
+			shockRadius: () => {
+				return 250
+			},
+			shockStrength: () => {
+				return 5
+			},
+			speedTrigger: () => {
+				return 100
+			}
 		}
 	)
 
@@ -375,7 +399,22 @@
 	}
 
 	watch(
-		[show, () => canvasRect.width, () => canvasRect.height, pixelRatio, () => props.dotSize, () => props.gap],
+		[
+			show,
+			() => {
+				return canvasRect.width
+			},
+			() => {
+				return canvasRect.height
+			},
+			pixelRatio,
+			() => {
+				return props.dotSize
+			},
+			() => {
+				return props.gap
+			}
+		],
 		async () => {
 			await nextTick(() => {
 				buildGrid()

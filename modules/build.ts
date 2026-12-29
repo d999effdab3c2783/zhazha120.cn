@@ -17,8 +17,12 @@ export default defineNuxtModule({
 				assetsInlineLimit: 0,
 				rolldownOptions: {
 					output: {
-						assetFileNames: () => posix.join(assetsDir, '[hash:21][extname]'),
-						chunkFileNames: () => posix.join(assetsDir, '[hash:21].js'),
+						assetFileNames: () => {
+							return posix.join(assetsDir, '[hash:21][extname]')
+						},
+						chunkFileNames: () => {
+							return posix.join(assetsDir, '[hash:21].js')
+						},
 						codeSplitting: {
 							groups: [
 								{
@@ -36,7 +40,9 @@ export default defineNuxtModule({
 								}
 							]
 						},
-						entryFileNames: () => posix.join(assetsDir, '[hash:21].js'),
+						entryFileNames: () => {
+							return posix.join(assetsDir, '[hash:21].js')
+						},
 						hashCharacters: 'base36'
 					}
 				}
